@@ -1,0 +1,260 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package student;
+
+/**
+ * Represents a high school student enrolled in three AP courses:
+ * AP Physics C, AP Calculus BC, and AP Comp Sci A.
+ * Manages course test scores, computes averages, and provides a driver
+ * main method to test adding students and retrieving scores.
+ *
+ * @author jortizcalva2027
+ */
+public class Student {
+    // Instance variables (each Student object gets its own copy)
+    private String firstName;
+    private String lastName;
+    private Course course1;
+    private Course course2;
+    private Course course3;
+
+    /**
+     * Default overloaded constructor: creates a Student with the 3 required
+     * AP courses, each initialized with a test score of 0.
+     *
+     * @param first the student's first name
+     * @param last  the student's last name
+     */
+    public Student(String first, String last) {
+        firstName = first;
+        lastName = last;
+        course1 = new Course("AP Physics C");
+        course2 = new Course("AP Calculus BC");
+        course3 = new Course("AP Comp Sci A");
+    }
+
+    /**
+     * Overloaded constructor: creates a Student with the 3 required AP courses
+     * and sets their initial test scores upfront.
+     *
+     * @param first        the student's first name
+     * @param last         the student's last name
+     * @param physicsScore initial test score for AP Physics C
+     * @param calcScore    initial test score for AP Calculus BC
+     * @param csScore      initial test score for AP Comp Sci A
+     */
+    public Student(String first, String last, int physicsScore, int calcScore, int csScore) {
+        firstName = first;
+        lastName = last;
+        course1 = new Course("AP Physics C", physicsScore);
+        course2 = new Course("AP Calculus BC", calcScore);
+        course3 = new Course("AP Comp Sci A", csScore);
+    }
+
+    /**
+     * Overloaded constructor: accepts 3 pre-constructed Course object references.
+     * Note: Object parameters pass references, so these variables alias the
+     * passed-in Course objects.
+     *
+     * @param first the student's first name
+     * @param last  the student's last name
+     * @param c1    Course reference for course 1
+     * @param c2    Course reference for course 2
+     * @param c3    Course reference for course 3
+     */
+    public Student(String first, String last, Course c1, Course c2, Course c3) {
+        firstName = first;
+        lastName = last;
+        course1 = c1;
+        course2 = c2;
+        course3 = c3;
+    }
+
+    /**
+     * Public service method to update the test score for a specific course.
+     * Delegates course lookup to the private getCourse() support method.
+     *
+     * @param courseNum 1 for AP Physics C, 2 for AP Calculus BC, 3 for AP Comp Sci A
+     * @param score     the new test score to assign
+     */
+    public void setTestScore(int courseNum, int score) {
+        Course target = getCourse(courseNum);
+        if (target != null) {
+            target.setTestScore(score);
+        }
+    }
+
+    /**
+     * Public service method to retrieve the test score for a specific course.
+     * Delegates course lookup to the private getCourse() support method.
+     *
+     * @param courseNum 1 for AP Physics C, 2 for AP Calculus BC, 3 for AP Comp Sci A
+     * @return the test score for the requested course, or -1 if courseNum is invalid
+     */
+    public int getTestScore(int courseNum) {
+        Course target = getCourse(courseNum);
+        if (target != null) {
+            return target.getTestScore();
+        }
+        return -1; // Sentinel value indicating an invalid course number
+    }
+
+    /**
+     * Public service method that returns the student's average test score
+     * across all three AP courses. Delegates calculation to calculateAverage().
+     *
+     * @return the average test score as a double
+     */
+    public double getAverage() {
+        return calculateAverage();
+    }
+
+    /**
+     * Private support method: resolves a numeric course ID (1-3) to its
+     * corresponding Course object reference.
+     *
+     * @param courseNum the course index (1, 2, or 3)
+     * @return the matching Course object, or null if out of range
+     */
+    private Course getCourse(int courseNum) {
+        if (courseNum == 1) {
+            return course1;
+        } else if (courseNum == 2) {
+            return course2;
+        } else if (courseNum == 3) {
+            return course3;
+        }
+        return null;
+    }
+
+    /**
+     * Private support method: sums the three course test scores and divides
+     * by 3.0 to ensure floating-point division.
+     *
+     * @return the computed average score
+     */
+    private double calculateAverage() {
+        int sum = course1.getTestScore() + course2.getTestScore() + course3.getTestScore();
+        return sum / 3.0;
+    }
+
+    /**
+     * Builds and returns a formatted summary of the student's name,
+     * individual course scores, and overall test average.
+     *
+     * @return formatted String representation of this Student
+     */
+    public String toString() {
+        String result = firstName + " " + lastName + "\n";
+        result += "  " + course1.toString() + "\n";
+        result += "  " + course2.toString() + "\n";
+        result += "  " + course3.toString() + "\n";
+        result += "  Average Score: " + getAverage();
+        return result;
+    }
+
+    /**
+     * Driver method (main) to instantiate Student objects, assign and retrieve
+     * test scores, and print student reports to the console.
+     *
+     * @param args command-line arguments (unused)
+     */
+    public static void main(String[] args) {
+        // Create Student 1 using default constructor (all scores initialized to 0)
+        Student s1 = new Student("Jake", "Leonhardt");
+        s1.setTestScore(1, 88); // Set AP Physics C score
+        s1.setTestScore(2, 92); // Set AP Calculus BC score
+        s1.setTestScore(3, 95); // Set AP Comp Sci A score
+
+        // Create Student 2 using overloaded constructor with starting scores
+        Student s2 = new Student("Patrick", "Diltz", 91, 94, 98);
+
+        // Demonstrate getting individual test scores
+        System.out.println("Patricks's AP Calculus BC Score: " + s1.getTestScore(2));
+        System.out.println("Jake's AP Comp Sci A Score: " + s2.getTestScore(3));
+        System.out.println();
+
+        // Print complete student summaries via toString()
+        System.out.println(s1);
+        System.out.println();
+        System.out.println(s2);
+    }
+}
+
+/**
+ * Helper class representing a single academic course and its test score.
+ * Kept package-private so it can reside in Student.java alongside Student.
+ */
+class Course {
+    private String courseName;
+    private int testScore;
+
+    /**
+     * Default overloaded constructor: sets course name to "Unassigned"
+     * and initializes test score to 0.
+     */
+    public Course() {
+        courseName = "Unassigned";
+        testScore = 0;
+    }
+
+    /**
+     * Overloaded constructor: sets the course name and initializes
+     * the test score to 0.
+     *
+     * @param name the name of the course
+     */
+    public Course(String name) {
+        courseName = name;
+        testScore = 0;
+    }
+
+    /**
+     * Overloaded constructor: sets both the course name and an initial test score.
+     *
+     * @param name  the name of the course
+     * @param score the initial test score
+     */
+    public Course(String name, int score) {
+        courseName = name;
+        testScore = score;
+    }
+
+    /**
+     * Updates the test score for this course.
+     *
+     * @param score the new test score
+     */
+    public void setTestScore(int score) {
+        testScore = score;
+    }
+
+    /**
+     * Returns the current test score for this course.
+     *
+     * @return the test score
+     */
+    public int getTestScore() {
+        return testScore;
+    }
+
+    /**
+     * Returns the name of this course.
+     *
+     * @return the course name
+     */
+    public String getCourseName() {
+        return courseName;
+    }
+
+    /**
+     * Returns the course name and its test score formatted as "Course: Score".
+     *
+     * @return formatted course string
+     */
+    public String toString() {
+        return courseName + ": " + testScore;
+    }
+}
